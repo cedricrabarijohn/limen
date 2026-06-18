@@ -1,0 +1,6 @@
+{
+  "name": "bricks",
+  "private": true,
+  "version": "0.0.0",
+  "main": "./registry.ts"
+}

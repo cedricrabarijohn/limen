@@ -1,0 +1,9 @@
+/* Default theme. One client = one file like this (white-label).
+   Contrasts checked against WCAG AA. */
+[data-theme='default'] {
+  --color-brand: #3b5bdb;
+  --color-on-brand: #ffffff;
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-focus: #1c2e8a;
+}

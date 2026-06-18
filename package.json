@@ -1,0 +1,9 @@
+{
+  "name": "limen",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "pnpm --filter app dev",
+    "build": "pnpm --filter app build"
+  }
+}

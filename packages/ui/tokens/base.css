@@ -1,0 +1,32 @@
+/* Theme-agnostic tokens (spacing, typography, radii).
+   Colors live in tokens/themes/*.css → white-label. */
+:root {
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --radius-md: 8px;
+  --font-base: 16px;
+  --font-lg: 20px;
+}
+
+/* Example: the component knows ONLY the variables, never the values.
+   Switching theme = switching variables, not the component. */
+.ds-button {
+  font-size: var(--font-base);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.ds-button[data-variant='ghost'] {
+  background: transparent;
+  color: var(--color-brand);
+  border-color: var(--color-brand);
+}
+/* a11y: focus always visible. */
+.ds-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}

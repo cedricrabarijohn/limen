@@ -1,0 +1,33 @@
+# Whole environment in containers.
+# This file lives in docker/, so relative paths point to the repo root (..).
+# Run from the repo root via `make up` (which adds -f docker/docker-compose.yml).
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file: ../.env
+    depends_on:
+      - db
+    volumes:
+      - ../:/workspace
+      - /workspace/node_modules
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # Penpot (design, self-host) runs in its own official stack.
+  # We wire it via `make penpot` to keep this compose file readable.
+
+volumes:
+  db-data:

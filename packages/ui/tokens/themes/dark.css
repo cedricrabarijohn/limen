@@ -1,0 +1,8 @@
+/* Dark theme. Switched at runtime via the data-theme="dark" attribute. */
+[data-theme='dark'] {
+  --color-brand: #5c7cfa;
+  --color-on-brand: #0b0b0f;
+  --color-bg: #0b0b0f;
+  --color-text: #f2f2f2;
+  --color-focus: #a8b8ff;
+}
